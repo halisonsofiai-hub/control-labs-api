@@ -1,14 +1,15 @@
-import express, { Request, Response } from 'express';
-import cors from 'cors';
-import apiRoutes from './routes/index';
+
+// 📁 src/app.js (Configuración de Express)
+const express = require('express');
+const cors = require('cors');
+
 const app = express();
 
 app.use(cors());
 app.use(express.json());
-app.use('/api/v1', apiRoutes);
 
 // Health Check Endpoint
-app.get('/api/v1/health', (req: Request, res: Response) => {
+app.get('/api/v1/health', (req, res) => {
   res.status(200).json({
     status: 'success',
     message: 'ControlLabs API operando correctamente',
@@ -16,4 +17,4 @@ app.get('/api/v1/health', (req: Request, res: Response) => {
   });
 });
 
-export default app;
+module.exports = app;
